@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upload an animal photo and see the classifier's top predictions.">
+  <title>Animal Classifier</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <h1>Animal Classifier</h1>
+        <p class="subtitle">25 classes &middot; MobileNetV3-Large</p>
+      </div>
+      <p class="model-status" id="model-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="model-status-text">Checking model status&hellip;</span>
+      </p>
+    </header>
+
+    <main>
+      <section class="card upload-section" aria-labelledby="upload-heading">
+        <h2 id="upload-heading" class="section-label">Upload image</h2>
+
+        <div class="alert" id="error-banner" role="alert" hidden>
+          <span id="error-message"></span>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="image-input" tabindex="0"
+               aria-describedby="dropzone-hint">
+          <span class="dropzone-title">Drag and drop an image</span>
+          <span class="dropzone-hint" id="dropzone-hint">or <span class="browse-link">browse files</span> &middot; JPEG, PNG or WebP &middot; max 10 MB</span>
+        </label>
+        <input class="visually-hidden" type="file" id="image-input" name="image"
+               accept="image/jpeg,image/png,image/webp"
+               aria-describedby="dropzone-hint file-meta">
+
+        <div class="preview-row" id="preview-row" hidden>
+          <img id="preview" alt="" width="104" height="104">
+          <div class="file-meta" id="file-meta">
+            <p class="file-name" id="file-name"></p>
+            <p class="file-size" id="file-size"></p>
+          </div>
+          <button class="button button-ghost" type="button" id="remove-button">Remove</button>
+        </div>
+
+        <button class="button button-primary predict-button" type="button" id="predict-button" disabled>
+          <span class="spinner" id="spinner" aria-hidden="true" hidden></span>
+          <span id="predict-label">Predict</span>
+        </button>
+      </section>
+
+      <section class="card results-section" id="results" aria-labelledby="results-heading" hidden>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="results-heading" class="visually-hidden">Top prediction</h2>
+          <div class="top-result">
+            <p class="top-label" id="top-label">&mdash;</p>
+            <p class="top-confidence"><span id="top-confidence">0%</span></p>
+          </div>
+          <ol class="bars" id="bars"></ol>
+        </div>
+        <button class="reset-button" type="button" id="reset-button">Try another image</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Runs fully on your machine &middot; images are sent only to this local server.</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Dashboard-only dependencies (FastAPI serving layer).
+# These are IN ADDITION to the root requirements.txt (torch, torchvision),
+# which the predictor needs at inference time. Install both:
+#   pip install -r requirements.txt -r dashboard/requirements.txt
+fastapi
+uvicorn[standard]
+python-multipart
+Pillow

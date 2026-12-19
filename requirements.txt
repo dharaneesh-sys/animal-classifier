@@ -1,0 +1,7 @@
+# Core training/inference dependencies. For the web dashboard also install
+# dashboard/requirements.txt (fastapi, uvicorn, python-multipart).
+# Recommended: Python 3.12 venv (torch wheels lag on brand-new Pythons).
+torch>=2.2
+torchvision>=0.17
+Pillow>=10
+numpy>=1.26
